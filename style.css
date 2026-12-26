@@ -275,17 +275,14 @@ kbd { font: 600 14px/1 ui-monospace, Consolas, monospace; padding: 4px 8px; bord
   }
 }
 
-/* ---- about: smart glasses projecting skills */
-.about { position: relative; overflow: hidden; padding-bottom: 0; display: grid; grid-template-columns: 1fr 1.3fr; gap: 5vw; align-items: end; background: radial-gradient(60% 70% at 24% 72%, #1c2a7a 0, #0a0e24 70%); }
+/* ---- about: headset projecting skills */
+.about { position: relative; overflow: hidden; padding-bottom: 0; display: grid; grid-template-columns: 1fr 1.3fr; gap: 5vw; align-items: end; background: radial-gradient(60% 70% at 78% 60%, #1c2a7a 0, #0a0e24 70%); }
 #beam { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 .about figure { position: relative; margin: 0; transform-origin: 50% 100%; }
 .about figure img, .about svg { display: block; width: 100%; height: auto; }
-.about figure img { mask-image: linear-gradient(90deg, #0000, #000 7% 93%, #0000); }
 .about svg { position: absolute; inset: 0; }
-.lit { position: absolute; inset: 0; mix-blend-mode: screen; background: radial-gradient(42% 34% at 74% 34%, #3f5bffb0, #2f4bff30 60%, #0000), linear-gradient(0deg, #0a0e24, #0000 30%); -webkit-mask: url(Images/sanath-cutout.webp) 0 0 / 100% 100%; mask: url(Images/sanath-cutout.webp) 0 0 / 100% 100%; }
-.frame { fill: none; stroke: #14161f; stroke-width: 8; stroke-linecap: round; opacity: .9; }
-.ring { fill: #05060a; stroke: #aab4d6; stroke-width: 1.6; }
-.hud { fill: none; stroke: #dbe6ff; stroke-width: 2; opacity: .75; } .hud circle { stroke-width: 1.2; stroke-dasharray: 9 6; opacity: .8; }
+.lit { position: absolute; inset: 0; mix-blend-mode: screen; background: radial-gradient(50% 24% at 24% 22%, #3f5bffb0, #2f4bff30 60%, #0000), linear-gradient(0deg, #0a0e24, #0000 30%); -webkit-mask: url(Images/sanath-headset.webp) 0 0 / 100% auto no-repeat; mask: url(Images/sanath-headset.webp) 0 0 / 100% auto no-repeat; }
+.edge { fill: none; stroke: #9db4ff; stroke-width: 2.5; opacity: .8; }
 .cast { position: relative; z-index: 2; align-self: center; padding-bottom: clamp(56px, 6vw, 100px); }
 .cast h2 { font-size: clamp(31px, 3.7vw, 54px); }
 .cast .lead { color: #c6cff5; }
@@ -309,9 +306,14 @@ kbd { font: 600 14px/1 ui-monospace, Consolas, monospace; padding: 4px 8px; bord
   .rows > div { grid-template-columns: 1fr; padding-right: 0; } .rows p { grid-column: 1; }
   .rows .on { padding-inline: 4px; }
 }
-@media (prefers-reduced-motion: no-preference) { .scan { animation: scan 3.2s linear infinite; } @keyframes scan { to { transform: translateY(118px); } } .hud circle { animation: dash 6s linear infinite; } @keyframes dash { to { stroke-dashoffset: 60; } } }
+@media (prefers-reduced-motion: no-preference) { .scan { animation: scan 3.2s linear infinite; } @keyframes scan { to { transform: translateY(176px); } } }
 .about { padding-top: clamp(56px, 5.5vw, 88px); grid-template-columns: 1fr 1.2fr; gap: 4vw; }
 .cast { padding-bottom: clamp(40px, 4vw, 64px); } .cast .lead { margin-top: 16px; } .rows { margin-top: 20px; }
 .rows > div { padding-block: 2px; } .rows .on { padding-block: 14px 16px; }
 @media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 0; padding-top: 32px; } .rows > div { padding-block: 6px; } }
 @media (max-width: 860px) { .about figure { mask-image: linear-gradient(#000 82%, #0000); } }
+/* the photo faces left, so the skills sit on the left and the figure runs off the right edge of the page */
+.about { --bleed: max(5vw, 20px, calc((100vw - 1320px) / 2)); }
+.about figure { order: 2; justify-self: end; width: min(100% + var(--bleed), 500px); margin-right: calc(-1 * var(--bleed)); transform-origin: 100% 100%; }
+@media (min-width: 861px) { .about { grid-template-columns: 1.35fr 1fr; gap: 6vw; } .cast { align-self: end; } }
+@media (max-width: 860px) { .about figure { order: 0; width: min(74vw, 340px); aspect-ratio: 902 / 1330; overflow: hidden; margin-bottom: -24px; } }

@@ -1,5 +1,5 @@
-// About: smart glasses project each skill group. A beam swings from the frame camera to the open row,
-// and particles fly out of the lens to form the words. The rows are ordinary HTML, so nothing depends on this.
+// About: the headset projects each skill group. A beam swings from its front to the open row,
+// and particles fly out of it to form the words. The rows are ordinary HTML, so nothing depends on this.
 {
   const sec = document.getElementById("about"), cv = document.getElementById("beam"), g = cv.getContext("2d");
   const fig = sec.querySelector("figure"), lens = document.getElementById("cam"), panel = sec.querySelector(".rows"), rows = [...panel.children];
@@ -22,7 +22,7 @@
     for (let i = 0; i < n; i++) { const [x, y] = pts[Math.random() * pts.length | 0]; bits.push([box.x + x, box.y + y, x / c.width * 0.7 + Math.random() * 0.25, (Math.random() - 0.5) * 90]); }
   }
   function show(i, byHand) {
-    now = (i + rows.length) % rows.length; if (byHand) auto = false; open(now); age = 0; if (calm) requestAnimationFrame(() => draw(1)); if (calm) requestAnimationFrame(() => draw(1));
+    now = (i + rows.length) % rows.length; if (byHand) auto = false; open(now); age = 0; if (calm) requestAnimationFrame(() => draw(1));
     if (!calm && seen) { form(rows[now]); forming = true; rows.forEach((r) => r.classList.remove("forming")); rows[now].classList.add("forming"); }
   }
   rows.forEach((r, i) => r.querySelector("button").addEventListener("click", () => show(i, true)));
@@ -38,15 +38,15 @@
     g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H);
     const c = spot(lens), px = c.x + c.w / 2, py = c.y + c.h / 2, to = spot(rows[now]);
     if (!aim) aim = { ...to }; const e = calm ? 1 : 1 - Math.exp(-dt * 7); for (const p in to) aim[p] += (to[p] - aim[p]) * e;
-    const L = aim.x - 18, R = aim.x + aim.w, T = aim.y + 2, B = aim.y + aim.h - 2, far = Math.hypot(R - px, (T + B) / 2 - py), power = 0.86 + (calm ? 0 : Math.sin(clock * 23) * 0.03 + Math.sin(clock * 3.1) * 0.05);
+    const right = px > aim.x + aim.w, L = aim.x - 18, R = aim.x + aim.w + (right ? 14 : 0), T = aim.y + 2, B = aim.y + aim.h - 2, far = Math.hypot(R - px, (T + B) / 2 - py), power = 0.86 + (calm ? 0 : Math.sin(clock * 23) * 0.03 + Math.sin(clock * 3.1) * 0.05);
     g.globalCompositeOperation = "lighter";
-    const corners = [[L, T], [R, T], [R, B], [L, B]].sort((a, b) => Math.atan2(a[1] - py, a[0] - px) - Math.atan2(b[1] - py, b[0] - px)), side = px < L, a = side ? [L, T] : corners[0], b = side ? [L, B] : corners[3];
+    const corners = [[L, T], [R, T], [R, B], [L, B]].sort((a, b) => Math.atan2(a[1] - py, a[0] - px) - Math.atan2(b[1] - py, b[0] - px)), edge = right ? R : L, side = right || px < L, a = side ? [edge, T] : corners[0], b = side ? [edge, B] : corners[3];
     const f = g.createRadialGradient(px, py, 0, px, py, far); f.addColorStop(0, `rgba(170,200,255,${0.55 * power})`); f.addColorStop(0.12, `rgba(90,130,255,${0.30 * power})`); f.addColorStop(0.6, `rgba(60,95,255,${0.13 * power})`); f.addColorStop(1, "rgba(60,95,255,.05)");
     g.fillStyle = f; g.beginPath(); g.moveTo(px, py); g.lineTo(...a); g.lineTo(...b); g.fill();
     g.lineWidth = 1; for (let i = 0; i < 9; i++) { // rays sweeping inside the beam
       const u = calm ? i / 8 : (Math.sin(clock * (0.5 + i * 0.07) + i * 1.9) + 1) / 2; g.strokeStyle = `rgba(150,180,255,${i % 3 ? 0.10 : 0.22})`; g.beginPath(); g.moveTo(px, py); g.lineTo(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u); g.stroke();
     }
-    const s = g.createLinearGradient(L, 0, R, 0); s.addColorStop(0, `rgba(70,105,255,${0.34 * power})`); s.addColorStop(1, "rgba(70,105,255,.06)"); g.fillStyle = s; g.fillRect(L, T, R - L, B - T);
+    const s = g.createLinearGradient(right ? R : L, 0, right ? L : R, 0); s.addColorStop(0, `rgba(70,105,255,${0.34 * power})`); s.addColorStop(1, "rgba(70,105,255,.06)"); g.fillStyle = s; g.fillRect(L, T, R - L, B - T);
     if (!calm) { g.fillStyle = "rgba(170,200,255,.10)"; g.fillRect(L, T + ((clock * 0.22) % 1) * (B - T), R - L, 2); }
     g.strokeStyle = "#9db4ff"; g.lineWidth = 2; for (const [x, y, sx, sy] of [[L, T, 1, 1], [R, T, -1, 1], [R, B, -1, -1], [L, B, 1, -1]]) { g.beginPath(); g.moveTo(x + sx * 18, y); g.lineTo(x, y); g.lineTo(x, y + sy * 18); g.stroke(); }
     for (let i = 0; i < 60; i++) { // dust drifting in the light
@@ -71,7 +71,7 @@
     tilt = tilt.map((v, i) => v + (want[i] - v) * (1 - Math.exp(-dt * 5))); fig.style.transform = `perspective(1100px) rotateY(${tilt[0].toFixed(2)}deg) rotateX(${tilt[1].toFixed(2)}deg)`;
     draw(dt); requestAnimationFrame(frame);
   }
-  sec.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { const r = sec.getBoundingClientRect(); want = [((e.clientX - r.left) / r.width - 0.3) * 9, (0.4 - (e.clientY - r.top) / r.height) * 5]; } });
+  sec.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { const r = sec.getBoundingClientRect(); want = [((e.clientX - r.left) / r.width - 0.7) * 4, (0.4 - (e.clientY - r.top) / r.height) * 2.5]; } });
   sec.classList.add("live"); size(); new ResizeObserver(() => { if (sec.clientWidth !== W || Math.abs(sec.clientHeight - H) > 1) size(); }).observe(sec); document.fonts?.ready.then(size);
   if (!calm) new IntersectionObserver(([e]) => {
     const was = seen; seen = e.isIntersecting; if (seen && !was) { last = performance.now(); if (age > 2) show(now); requestAnimationFrame(frame); }
