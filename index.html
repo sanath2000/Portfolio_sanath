@@ -2,274 +2,235 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sanath Kumar Chigurumamidi - Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanath Chigurumamidi, Senior Software Engineer</title>
+  <meta name="description" content="Senior software engineer in Tallahassee, Florida. Backend, distributed systems and AI: background-check platforms, a crash-safe job scheduler in Go, and an AI stock research platform.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sanath Chigurumamidi, Senior Software Engineer">
+  <meta property="og:description" content="Backend, distributed systems and AI. Try to break the live network on my homepage.">
+  <meta property="og:url" content="https://sanath2000.github.io/Portfolio_sanath/">
+  <meta property="og:image" content="https://sanath2000.github.io/Portfolio_sanath/Images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#090a0f">
+  <link rel="icon" href="Images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-<i class="fas fa-code" style="font-size: 2rem; color: #e78ee1; margin: 10px;"></i>
-
-  <script src="https://kit.fontawesome.com/803df21963.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
-
-
 </head>
 <body>
-  <!-- Particle JS Background -->
-  <div id="particles-js"></div>
-  <div id="ar-vr-section">
-    <a-scene embedded>
-      <a-box position="0 1 -5" rotation="0 45 0" color="#4CC3D9"></a-box>
-      <a-sky color="#ECECEC"></a-sky>
-    </a-scene>
-  </div>
-  
+  <a class="skip" href="#work">Skip to my work</a>
 
-  <!-- Header Section -->
-  <div id="header">
-    
-    <div class="container">
-      <nav>
-        <img src="Images/logo.png" class="logo" alt="Sanath Logo">
-        <ul id="sidemenu">
-          <li><a href="#header"><i class="fa-solid fa-house-user"></i> Home</a></li>
-          <li><a href="#about"><i class="fa-solid fa-address-card"></i> About</a></li>
-          <li><a href="#services"><i class="fa-solid fa-briefcase"></i> Experience</a></li>
-          <li><a href="#portfolio"><i class="fa-solid fa-folder-open"></i> Portfolio</a></li>
-          <li><a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
-          <i class="fas fa-times" onclick="closemenu()"></i>
-        </ul>
-        <i class="fas fa-bars" onclick="openmenu()"></i>
-      </nav>
-      <div id="particles-js"></div>
+  <header class="band bar">
+    <a class="name" href="#top"><img src="Images/avatar.jpg" width="40" height="40" alt="">Sanath Chigurumamidi</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button type="button" class="key" data-console>Console <kbd>/</kbd></button>
+    </nav>
+  </header>
 
-      
-      <!-- Flex container for text and image -->
-      <div class="header-content">
-        <!-- Left side: Text content -->
-        <div class="header-text">
-          <div class="header-content">
-            <div class="header-image">
-              <img src="Images/img231.png" alt="Sanath Image">
-            </div>
-            <div class="header-text">
-              <h1>I'm <span>Sanath Chigurumamidi</span><br> From Tallahassee, Florida</h1>
-              <div class="title-container">
-                <span class="title title1">Software Development Engineer</span>
-                <span class="title title2">Student at FSU</span>
-              </div>
-              <div class="tech-icons">
-                <i class="fab fa-java"></i>
-                <i class="fab fa-python"></i>
-                <i class="fab fa-js"></i>
-                <i class="fab fa-aws"></i>
-                <i class="fab fa-node"></i>
-              </div>
-              <p>Welcome to my portfolio! This space offers a glimpse into<br> my journey, showcasing my skills and projects. Here, you can <br>explore my work in full-stack development, web applications,<br> and other creative endeavors that highlight my problem-solving <br>approach and technical expertise. I am passionate about developing <br>innovative solutions that make a lasting impact. Let’s build <br>something remarkable together!</p>
-            </div>
-            
-          </div>
-        </div>
-    </div>
-  </div>
-  </div>
-  
+  <main id="top">
+    <section class="band hero">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <div class="intro">
+        <h1>I build systems that survive failure.</h1>
+        <p class="lead">I’m Sanath, a senior software engineer. I lead development of a background-check platform used for criminal justice, and build distributed systems and AI tools of my own.</p>
+        <p class="actions">
+          <a class="btn" href="Images/Resume-FT.pdf" download="Sanath_Chigurumamidi_Resume.pdf">Download resume</a>
+          <button class="btn line" type="button" data-console>Open the console</button>
+        </p>
+      </div>
+      <div class="stage" aria-hidden="true"></div>
+      <div class="hud">
+        <p><strong>Try to break it.</strong> Click any node to take it down, and watch the traffic find another way.</p>
+        <button class="btn hot" id="outage" type="button">Take down 20 nodes</button>
+        <dl>
+          <div><dt>nodes up</dt><dd id="up">96</dd></div>
+          <div><dt>delivered</dt><dd id="ok">0</dd></div>
+          <div><dt>rerouted</dt><dd id="moved">0</dd></div>
+          <div><dt>lost</dt><dd id="dropped">0</dd></div>
+        </dl>
+      </div>
+    </section>
 
-  <!-- About Section -->
-  <div id="about" class="fade-on-scroll">
-    
-
-    <div class="container">
-      <div class="row">
-        
-        <div class="about-col-1">
-          <img src="Images/Sanath_ProfilePic.jpg" alt="Sanath Profile Picture">
-        </div>
-        <div class="about-col-2">
-          <h1 class="sub-title">About Me</h1>
-          <p>I am passionate about Java Development, software engineering, and leveraging cutting-edge technologies to create impactful solutions. Currently pursuing my Master's in Computer Science at Florida State University, I'm always exploring innovative ways to optimize processes and solve complex problems.</p>
-          <div class="tab-titles">
-            <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-            <p class="tab-links" onclick="opentab('education')">Education</p>
-          </div>
-          <div class="tab-contents active-tab" id="skills">
-            <ul>
-              <li><span>Java</span><br>Spring Framework</li>
-              <li><span>Python</span><br>Machine Learning, NLP</li>
-              <li><span>JavaScript</span><br>React, Node.js</li>
-              <li><span>AWS</span><br>Cloud Architecture</li>
-            </ul>
-          </div>
-          <div class="tab-contents" id="education">
-            <ul>
-              <li><span>2023-2025</span><br>Master of Science (M.S), Florida State University</li>
-              <li><span>2018-2022</span><br>Bachelor of Engineering, Osmania University</li>
-            </ul>
-          </div>
+    <section class="story" id="story" aria-label="Results">
+      <div class="pin">
+        <canvas id="storycv" aria-hidden="true"></canvas>
+        <div class="steps">
+          <div class="step"><h2>3,800 jobs a second</h2><p>My Go scheduler ran 200,000 jobs on one laptop and saved exactly one result for each.</p></div>
+          <div class="step"><h2>15 million price records</h2><p>Automated daily pipelines feed my research platform, along with 10 million facts from SEC filings.</p></div>
+          <div class="step"><h2>8 AI roles, one committee</h2><p>I designed agents that argue, vote and report to a chief investment officer. Code keeps them within limits.</p></div>
+          <div class="step"><h2>Senior in one year</h2><p>I joined Datamaxx as a software engineer in May 2025. By May 2026 I was leading development.</p></div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- Services / Experience Section -->
-  <div id="services">
-    <div class="container">
-      <h1 class="sub-title">Experience</h1>
-      <div class="services-list">
+    <section class="band room" id="work">
+      <div class="head">
+        <h2>Meet my investment committee. They’re all AI.</h2>
         <div>
-          <i class="fa-solid fa-magnifying-glass-chart"></i>
-          <h2>Data Architect Intern, Domistation</h2>
-          <p>• Implemented advanced data cleaning techniques on large datasets, resulting in a 20% reduction in processing time for generating reports.</p>
-          <p>• Collaborated with cross-functional teams to develop interactive dashboards for key stakeholders, improving data accessibility and user engagement by 30%.</p>
+          <p>In StockBrain, agents argue over a stock before any decision. A bull and a bear make opposing cases, six investor lenses vote, and everything goes to the chief investment officer.</p>
+          <p>Pick a stock and watch them debate it, or turn on their voices.</p>
         </div>
+      </div>
+      <div class="cases" id="cases" role="group" aria-label="Choose a debate">
+        <button type="button" data-case="ISRG" aria-pressed="true">Intuitive Surgical</button>
+        <button type="button" data-case="AMD" aria-pressed="false">AMD</button>
+        <button type="button" data-case="TSM" aria-pressed="false">TSMC</button>
+      </div>
+      <div class="floor" id="room">
+        <div class="stages" id="stages" role="group" aria-label="Jump to a stage"></div>
+        <div class="theatre">
+          <div class="view" aria-hidden="true"><canvas id="roomcv"></canvas><div id="tags"></div><svg><polygon id="tail"/></svg><div id="bubble"><p id="who"></p><p id="words"></p></div></div>
+          <div class="caption">
+            <p id="speaker"></p>
+            <p id="line"></p>
+            <p class="simple"><b>In plain words</b><span id="simple"></span></p>
+            <div class="ctl"><button type="button" id="back">Back</button><button type="button" id="play">Pause</button><button type="button" id="next">Next</button><button type="button" id="voice" aria-pressed="false">Voices off</button><span id="count"></span></div>
+          </div>
+        </div>
+        <aside><h3>On the CIO’s desk</h3><p id="topic"></p><dl id="desk"></dl></aside>
+      </div>
+      <p class="small">The analyst, bull, bear and investor panel lines come from real saved reviews, shortened. The risk officer and CIO agents are built but haven’t made a live decision yet, so their lines are examples. The lenses apply published investing frameworks; they aren’t the real people’s views. Not financial advice.</p>
+      <details><summary>Read the full debate</summary><div id="transcript"></div></details>
+    </section>
+
+    <section class="band brain">
+      <div class="head">
+        <h2>Behind them, a full research platform</h2>
         <div>
-          <i class="fa-solid fa-chalkboard-teacher"></i>
-          <h2>Teaching Assistant - FSU Young Scholar Program</h2>
-          <p>• Assisted in developing and delivering course materials, lectures, and assignments on advanced Python topics.</p>
-          <p>• Conducted weekly lab sessions, providing hands-on coding exercises and one-on-one tutoring.</p>
+          <p>I designed and built this platform end to end. StockBrain covers 3,500 US stocks and ETFs, and its pipelines collect fresh prices and SEC filings every weekday.</p>
+          <p>The AI never sets its own limits: ordinary code enforces them. Every idea must hit a target set in advance, on data the models have never seen, or it’s rejected.</p>
         </div>
+      </div>
+      <div class="screen">
+        <div class="tabs" role="group" aria-label="Choose a StockBrain screen">
+          <button type="button" aria-pressed="true" data-src="Images/stockbrain-stock.webp" data-alt="StockBrain page for NVIDIA with a price chart, key statistics and the committee's rating">Stock research</button>
+          <button type="button" aria-pressed="false" data-src="Images/stockbrain-market.webp" data-alt="StockBrain market map with index cards and a heatmap of the largest US stocks">Market map</button>
+          <button type="button" aria-pressed="false" data-src="Images/stockbrain-home.webp" data-alt="StockBrain command center with a market risk gauge, top movers and sector performance">Command center</button>
+        </div>
+        <img id="shot" src="Images/stockbrain-stock.webp" width="1800" height="980" alt="StockBrain page for NVIDIA with a price chart, key statistics and the committee's rating">
+      </div>
+      <p class="small">Real screens, using market data from the close on 24 December 2026. A personal research tool, not financial advice.</p>
+      <dl class="facts">
+        <div><dt>10M+</dt><dd>financial facts from SEC filings</dd></div>
+        <div><dt>50+</dt><dd>experiment runs logged</dd></div>
+        <div><dt>250+</dt><dd>automated tests</dd></div>
+      </dl>
+      <p class="tech">Python, FastAPI, PostgreSQL, LightGBM, Claude API, Next.js, TypeScript</p>
+    </section>
+
+    <section class="band sched">
+      <div class="head">
+        <h2>A job scheduler that finishes the work, even when workers die</h2>
         <div>
-          <i class="fa-solid fa-code"></i>
-          <h2>Software Engineer - FIS Global</h2>
-          <p>• Collaborated on a modern banking solution project, contributing to Java application development, design, and debugging.</p>
-          <p>• Improved database efficiency by 30% through migration to PostgreSQL, and reduced deployment time by 40% using CI/CD pipelines.</p>
+          <p>Each worker holds a short lease on its job and keeps renewing it. If the worker dies, the lease runs out and another takes over. A worker that comes back late can’t save a second result.</p>
+          <p>I killed half the workers mid-run to test it. Every interrupted job restarted within 2.4 seconds, and none were lost.</p>
+          <p><a href="https://github.com/sanath2000/job-scheduler">Read the code on GitHub</a></p>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Portfolio Section -->
-  <div id="portfolio">
-    <div class="container">
-      <h1 class="sub-title">Projects</h1>
-      <div class="work-list">
-        <div class="work">
-          <img src="Images/travel.png" alt="Travel Management Project">
-          <div class="layer">
-            <h3>Travel Management System</h3>
-            <p>A comprehensive web application for travel management and cost estimation.</p>
-            <a href="https://github.com/sanath2000"><i class="fas fa-external-link-alt"></i></a>
-            
-          </div>
+      <div class="sim" id="sim">
+        <h3>Kill a real thread</h3>
+        <p id="say">Four background threads are working in your browser right now, counting prime numbers. Kill one to destroy it mid-job. Freeze one and its late answer gets rejected.</p>
+        <div class="workers" id="workers"></div>
+        <div class="under">
+          <p class="tally"><span><b id="done">0</b> saved</span><span><b id="again">0</b> restarted</span><span><b id="blocked">0</b> late results rejected</span><span><b id="lost">0</b> lost</span></p>
+          <ol id="log" aria-label="Scheduler log"></ol>
         </div>
-        <div class="work">
-          <img src="Images/restaurant.png" alt="Restaurant Review Sentiment Analysis">
-          <div class="layer">
-            <h3>Restaurant Review Sentiment Analysis</h3>
-            <p>A machine learning model predicting positive/negative reviews with 90% accuracy.</p>
-            <a href="https://github.com/sanath2000"><i class="fas fa-external-link-alt"></i></a>
-          </div>
-        </div>
+        <noscript><p>The demo needs JavaScript.</p></noscript>
       </div>
-      <a href="#" class="btn">See More</a>
-    </div>
-  </div>
+      <p class="small">This is a small JavaScript version of the Go scheduler’s rules: 2-second leases and fencing tokens. The Go tests ran on an Intel i7-1355U laptop.</p>
+      <p class="tech">Go, PostgreSQL, Kubernetes, Prometheus, OpenTelemetry</p>
+    </section>
 
-  <!-- Contact Section -->
-  <div id="contact">
-    <div class="container">
-      <div class="row">
-        <div class="contact-left">
-          <h1 class="sub-title">Contact Me</h1>
-          <p><i class="fa-solid fa-paper-plane"></i> sc23z@fsu.edu</p>
-          <p><i class="fa-solid fa-phone"></i> +1 346-668-8209</p>
-          <p><i class="fa-solid fa-location-dot"></i> 1505 W Tharpe Street Apt 3124<br>Tallahassee,Florida</p>
-          <div class="social-icons">
-            <a href="https://github.com/sanath2000"><i class="fa-brands fa-github"></i></a>
-            <a href="https://www.instagram.com/direct/inbox/"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.linkedin.com/in/sanath-chigurumamidi-3a42a51a0/"><i class="fa-brands fa-linkedin"></i></a>
-          </div>
-          <a href="Images/Resume-FT.pdf" download class="btn btn2">Download Resume</a>
+    <section class="band jobs" id="experience">
+      <h2>Where I’ve made a difference</h2>
+      <article>
+        <p class="big">Leading</p>
+        <div>
+          <h3>Datamaxx Applied Technologies</h3>
+          <h4>Senior Software Engineer <span>May 2026 to now</span></h4>
+          <ul>
+            <li>Lead development of a multi-tier background-check platform for criminal justice and commercial use, and mentor teammates.</li>
+            <li>Designed an applicant workflow that spans several services and meets retention, validation and audit requirements.</li>
+            <li>Built configurable review and decision workflows where every change of state can be traced.</li>
+          </ul>
+          <h4>Software Engineer <span>May 2025 to May 2026</span></h4>
+          <ul><li>Built features across four products, and fixed integration and authorization defects by tracing requests across services.</li></ul>
         </div>
-        <div class="contact-right">
-          <form name="submit-to-google-sheet">
-            <input type="text" name="Name" placeholder="Your Name" required>
-            <input type="email" name="Email" placeholder="Your Email" required>
-            <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
-            <button type="submit" class="btn btn2">Let's talk</button>
-          </form>
-          <span id="msg"></span>
+      </article>
+      <article>
+        <p class="big">29 agencies</p>
+        <div>
+          <h3>Marcman Solutions</h3>
+          <h4>IT Developer, part-time <span>Feb 2025 to now</span></h4>
+          <ul><li>Designed the model that allocates budgets across 29 Community Action Agencies using five performance metrics.</li></ul>
         </div>
+      </article>
+      <article>
+        <p class="big">30% fewer errors</p>
+        <div>
+          <h3>FSU Science on the Move</h3>
+          <h4>Application Developer <span>Aug 2024 to May 2025</span></h4>
+          <ul>
+            <li>Cut manual errors by 30% by automating inventory workflows in C# and ASP.NET MVC.</li>
+            <li>Built equipment tracking that works offline and syncs later, for mobile labs with poor connections.</li>
+          </ul>
+        </div>
+      </article>
+      <article>
+        <p class="big">50% fewer release issues</p>
+        <div>
+          <h3>FIS Global, Bangalore</h3>
+          <h4>Software Engineer <span>Jun 2021 to Aug 2023</span></h4>
+          <ul>
+            <li>Halved post-release issues and cut deployment time by 40% with Jenkins and Docker.</li>
+            <li>Made transactions respond 20% faster by tuning Java banking services.</li>
+            <li>Led PostgreSQL migration work that improved database performance by 30%.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="band about" id="about">
+      <img src="Images/Sanath_ProfilePic.jpg" width="738" height="911" loading="lazy" alt="Sanath Chigurumamidi in a dark jacket and glasses">
+      <div>
+        <h2>The short version</h2>
+        <p class="lead">I’m at my best where state, audit history and failure handling have to be right. I design across services, take features through to production and help teammates grow.</p>
+        <dl class="skills">
+          <div><dt>Languages</dt><dd>C#, Java, Python, Go, TypeScript, JavaScript, SQL</dd></div>
+          <div><dt>Backend</dt><dd>ASP.NET Core, Entity Framework, Spring Boot, FastAPI, microservices</dd></div>
+          <div><dt>AI</dt><dd>LLM agents, Claude API, structured outputs, LightGBM, scikit-learn</dd></div>
+          <div><dt>Data</dt><dd>PostgreSQL, SQL Server, Oracle, data pipelines, Power BI</dd></div>
+          <div><dt>Frontend</dt><dd>React, Next.js, Tailwind CSS</dd></div>
+          <div><dt>Cloud</dt><dd>AWS, Azure, Docker, Kubernetes, Jenkins, GitHub Actions</dd></div>
+          <div><dt>Education</dt><dd>MS in Computer Science, Florida State University, GPA 3.89. Bachelor’s in Computer Science, Osmania University.</dd></div>
+        </dl>
       </div>
-    </div>
-  </div>
-  
+    </section>
 
-  <!-- Particle JS -->
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-  <script src="particles-config.js"></script>
-  <!-- Scripts for Tab Functionality and Menu -->
-  <script src="scripts.js"></script>
-  <script>
-    var tablinks=document.getElementsByClassName("tab-links");
-    var tabcontents=document.getElementsByClassName("tab-contents");
-  
-    function opentab(tabname)
-    {
-      for(tablink of tablinks){
-        tablink.classList.remove("active-link");
-      }
-      for(tabcontent of tabcontents){
-        tabcontent.classList.remove("active-tab");
-      }
-      event.currentTarget.classList.add("active-link");
-      document.getElementById(tabname).classList.add("active-tab");
-    }
-    
-  </script>
-  <script>
-    var sidemenu=document.getElementById("sidemenu");
-  
-    function openmenu(){
-      sidemenu.style.right="0";
-      function closemenu(){
-        sidemenu.style.right="-200px";
-      }
-  
-    }
-  </script>
-  
-  
-  <script>
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbwXHDutm7RflfygEK9joYOPRqqZm76QN7xks0o2uImnDkRcS25vVaJejU9L3xxUGG3rdw/exec'
-    const form = document.forms['submit-to-google-sheet']
-    const msg =document.getElementById("msg")
-  
-    form.addEventListener('submit', e => {
-      e.preventDefault()
-      fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-        .then(response =>{ msg.innerHTML="Message sent Successfully"
-        setTimeout(function(){
-          msg.innerHTML=""
-  
-        },5000)
-        form.reset()
-      })
-        .catch(error => console.error('Error!', error.message))
-    })
-  </script>
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-  
-  <script>
-    document.addEventListener('scroll', function() {
-  var elements = document.querySelectorAll('.fade-on-scroll');
-  elements.forEach(function(el) {
-    var position = el.getBoundingClientRect();
-    if (position.top < window.innerHeight && position.bottom >= 0) {
-      el.classList.add('fade-in');
-    }
-  });
-});
-
-  </script>
-  <script>
-    
-  </script>
-  
+    <section class="band contact" id="contact">
+      <h2>Need someone who plans for things going wrong?</h2>
+      <p class="mail"><a href="mailto:sanathkumarchiguru@gmail.com">sanathkumarchiguru@gmail.com</a></p>
+      <p class="actions">
+        <button class="btn" id="copy" type="button">Copy email address</button>
+        <a class="btn line" href="Images/Resume-FT.pdf" download="Sanath_Chigurumamidi_Resume.pdf">Download resume</a>
+        <a class="btn line" href="https://www.linkedin.com/in/sanath-chigurumamidi-3a42a51a0/">LinkedIn</a>
+        <a class="btn line" href="https://github.com/sanath2000">GitHub</a>
+      </p>
+      <p class="end">Sanath Kumar Chigurumamidi, Tallahassee, Florida</p>
+    </section>
+  </main>
+  <dialog id="console" aria-label="Command console">
+    <div id="conout" role="log"></div>
+    <form id="conform"><label for="conin">&gt;</label><input id="conin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="debate amd" aria-label="Command"><button type="submit">Run</button></form>
+  </dialog>
+  <script src="hero.js"></script>
+  <script src="script.js"></script>
+  <script type="module" src="story.js"></script>
+  <script type="module" src="room.js"></script>
 </body>
 </html>
