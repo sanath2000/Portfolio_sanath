@@ -97,12 +97,6 @@ article ul { padding-left: 20px; margin-top: 10px; color: #dfe2ec; }
 article li { margin-top: 8px; }
 ul + h4 { margin-top: 26px; }
 
-.about { background: var(--paper); color: var(--ink); display: grid; grid-template-columns: 1fr 1.25fr; gap: 5vw; align-items: end; padding-bottom: 0; }
-.about img { display: block; width: 100%; height: auto; }
-.about > div { padding-bottom: clamp(48px, 6vw, 96px); }
-.skills { margin-top: 32px; }
-.skills div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid #d5d6db; }
-.skills dt { font-weight: 700; }
 
 .contact { background: var(--blue); padding-bottom: 36px; }
 .contact h2 { max-width: 14em; font-size: clamp(36px, 5.6vw, 84px); }
@@ -126,11 +120,7 @@ ul + h4 { margin-top: 26px; }
   .w { padding: 14px; }
   .facts { grid-template-columns: 1fr; gap: 16px; }
   .facts div { display: grid; grid-template-columns: 120px 1fr; align-items: center; }
-  article, .about { grid-template-columns: 1fr; }
-  .about { padding-bottom: 0; }
-  .about img { order: 2; max-width: 420px; margin: auto; }
-  .about > div { padding-bottom: 20px; }
-  .skills div { grid-template-columns: 1fr; gap: 0; }
+  article { grid-template-columns: 1fr; }
 }
 /* The product screen tilts flat as it scrolls in. Decoration only: everything is readable without it. */
 @media (prefers-reduced-motion: no-preference) {
@@ -266,10 +256,6 @@ kbd { font: 600 14px/1 ui-monospace, Consolas, monospace; padding: 4px 8px; bord
 .jobs article::after { content: ""; position: absolute; left: 0; top: clamp(44px, 5vw, 74px); width: 20px; height: 20px; border-radius: 50%; background: #8fa1ff; border: 5px solid var(--night); box-shadow: 0 0 0 2px #8fa1ff, 0 0 34px 6px #2f4bff; }
 .jobs article:first-of-type::before { top: clamp(50px, 5.6vw, 82px); }
 .jobs h4 span { font-variant-numeric: tabular-nums; }
-/* the photo's white backdrop melts into the page */
-.about img { mix-blend-mode: multiply; filter: brightness(1.05); }
-.skills div { transition: background .2s; padding-inline: 10px; margin-inline: -10px; border-radius: 0; }
-.skills div:hover { background: #e6e9ff; }
 .contact { background: radial-gradient(90% 130% at 88% 110%, #ff6b3d 0, #ff6b3d00 46%), var(--blue); }
 .bar::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--hot); transform: scaleX(0); transform-origin: left; }
 @media (max-width: 720px) {
@@ -288,3 +274,44 @@ kbd { font: 600 14px/1 ui-monospace, Consolas, monospace; padding: 4px 8px; bord
     @keyframes open { from { clip-path: inset(0 5vw round 48px); } to { clip-path: inset(0 0 round 0); } }
   }
 }
+
+/* ---- about: smart glasses projecting skills */
+.about { position: relative; overflow: hidden; padding-bottom: 0; display: grid; grid-template-columns: 1fr 1.3fr; gap: 5vw; align-items: end; background: radial-gradient(60% 70% at 24% 72%, #1c2a7a 0, #0a0e24 70%); }
+#beam { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.about figure { position: relative; margin: 0; transform-origin: 50% 100%; }
+.about figure img, .about svg { display: block; width: 100%; height: auto; }
+.about figure img { mask-image: linear-gradient(90deg, #0000, #000 7% 93%, #0000); }
+.about svg { position: absolute; inset: 0; }
+.lit { position: absolute; inset: 0; mix-blend-mode: screen; background: radial-gradient(42% 34% at 74% 34%, #3f5bffb0, #2f4bff30 60%, #0000), linear-gradient(0deg, #0a0e24, #0000 30%); -webkit-mask: url(Images/sanath-cutout.webp) 0 0 / 100% 100%; mask: url(Images/sanath-cutout.webp) 0 0 / 100% 100%; }
+.frame { fill: none; stroke: #14161f; stroke-width: 8; stroke-linecap: round; opacity: .9; }
+.ring { fill: #05060a; stroke: #aab4d6; stroke-width: 1.6; }
+.hud { fill: none; stroke: #dbe6ff; stroke-width: 2; opacity: .75; } .hud circle { stroke-width: 1.2; stroke-dasharray: 9 6; opacity: .8; }
+.cast { position: relative; z-index: 2; align-self: center; padding-bottom: clamp(56px, 6vw, 100px); }
+.cast h2 { font-size: clamp(31px, 3.7vw, 54px); }
+.cast .lead { color: #c6cff5; }
+.rows { margin-top: 34px; }
+.rows > div { display: grid; grid-template-columns: 124px 1fr; gap: 0 18px; align-items: baseline; padding: 9px 14px 9px 0; }
+.rows h3 { font-size: 17px; }
+.rows button { min-height: 44px; width: 100%; text-align: left; padding: 0; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: #6f7fc4; text-underline-offset: 6px; }
+.rows button:hover { text-decoration-color: #fff; }
+.rows ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 18px; color: #b4c0f5; }
+.rows p { grid-column: 2; display: none; color: #d6ddfb; max-width: 36em; }
+.rows .on { padding-block: 20px 22px; }
+.rows .on button { text-decoration-color: #0000; }
+.rows .on ul { gap: 2px 26px; color: #fff; text-shadow: 0 0 22px #5f7dff; transition: opacity .5s; }
+.rows .on li { font-size: clamp(23px, 2.2vw, 33px); font-weight: 700; line-height: 1.3; letter-spacing: -.01em; white-space: nowrap; }
+.rows .on p { display: block; margin-top: 10px; transition: opacity .5s; }
+.rows .forming ul, .rows .forming p { opacity: 0; transition: none; }
+@media (max-width: 860px) {
+  .about { grid-template-columns: 1fr; gap: 0; padding-top: 40px; }
+  .about figure { width: min(100%, 400px); margin: 0 auto -8px; }
+  .cast { padding-top: 30px; }
+  .rows > div { grid-template-columns: 1fr; padding-right: 0; } .rows p { grid-column: 1; }
+  .rows .on { padding-inline: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) { .scan { animation: scan 3.2s linear infinite; } @keyframes scan { to { transform: translateY(118px); } } .hud circle { animation: dash 6s linear infinite; } @keyframes dash { to { stroke-dashoffset: 60; } } }
+.about { padding-top: clamp(56px, 5.5vw, 88px); grid-template-columns: 1fr 1.2fr; gap: 4vw; }
+.cast { padding-bottom: clamp(40px, 4vw, 64px); } .cast .lead { margin-top: 16px; } .rows { margin-top: 20px; }
+.rows > div { padding-block: 2px; } .rows .on { padding-block: 14px 16px; }
+@media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 0; padding-top: 32px; } .rows > div { padding-block: 6px; } }
+@media (max-width: 860px) { .about figure { mask-image: linear-gradient(#000 82%, #0000); } }

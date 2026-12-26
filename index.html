@@ -196,19 +196,64 @@
     </section>
 
     <section class="band about" id="about">
-      <img src="Images/Sanath_ProfilePic.jpg" width="738" height="911" loading="lazy" alt="Sanath Chigurumamidi in a dark jacket and glasses">
-      <div>
-        <h2>The short version</h2>
-        <p class="lead">I’m at my best where state, audit history and failure handling have to be right. I design across services, take features through to production and help teammates grow.</p>
-        <dl class="skills">
-          <div><dt>Languages</dt><dd>C#, Java, Python, Go, TypeScript, JavaScript, SQL</dd></div>
-          <div><dt>Backend</dt><dd>ASP.NET Core, Entity Framework, Spring Boot, FastAPI, microservices</dd></div>
-          <div><dt>AI</dt><dd>LLM agents, Claude API, structured outputs, LightGBM, scikit-learn</dd></div>
-          <div><dt>Data</dt><dd>PostgreSQL, SQL Server, Oracle, data pipelines, Power BI</dd></div>
-          <div><dt>Frontend</dt><dd>React, Next.js, Tailwind CSS</dd></div>
-          <div><dt>Cloud</dt><dd>AWS, Azure, Docker, Kubernetes, Jenkins, GitHub Actions</dd></div>
-          <div><dt>Education</dt><dd>MS in Computer Science, Florida State University, GPA 3.89. Bachelor’s in Computer Science, Osmania University.</dd></div>
-        </dl>
+      <canvas id="beam" aria-hidden="true"></canvas>
+      <figure>
+        <img src="Images/sanath-cutout.webp" width="738" height="911" loading="lazy" alt="Sanath Chigurumamidi in a dark jacket, wearing glasses drawn as smart glasses with a small camera">
+        <i class="lit"></i>
+        <svg viewBox="0 0 738 911" aria-hidden="true">
+          <defs>
+            <linearGradient id="tint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9db4ff" stop-opacity=".5"/><stop offset=".45" stop-color="#2f4bff" stop-opacity=".16"/><stop offset="1" stop-color="#6fe3ff" stop-opacity=".42"/></linearGradient>
+            <clipPath id="lenses"><path d="M233 318C240 303 268 299 296 299C324 299 346 306 351 322C356 342 344 372 326 387C308 399 280 400 262 391C244 381 232 344 233 318Z"/><path d="M391 322C397 305 420 293 452 291C480 290 503 295 508 308C513 330 506 362 492 378C478 392 444 395 424 386C404 376 389 345 391 322Z"/></clipPath>
+          </defs>
+          <g clip-path="url(#lenses)">
+            <rect x="225" y="285" width="290" height="120" fill="url(#tint)"/>
+            <rect class="scan" x="225" y="285" width="290" height="5" fill="#cfe0ff"/>
+            <g class="hud"><path d="M252 378h34M252 385h22M448 380h32M462 373h18"/><circle cx="296" cy="321" r="19"/><circle cx="446" cy="311" r="19"/></g>
+          </g>
+          <g class="frame"><path d="M233 318C240 303 268 299 296 299C324 299 346 306 351 322C356 342 344 372 326 387C308 399 280 400 262 391C244 381 232 344 233 318Z"/><path d="M391 322C397 305 420 293 452 291C480 290 503 295 508 308C513 330 506 362 492 378C478 392 444 395 424 386C404 376 389 345 391 322Z"/><path d="M351 316C362 308 380 308 391 316M233 314L206 311M508 303L527 300L534 318"/></g>
+          <circle cx="221" cy="311" r="6.5" class="ring"/><circle cx="521" cy="302" r="6.5" class="ring"/><circle id="cam" cx="521" cy="302" r="3" fill="#fff"/>
+        </svg>
+      </figure>
+      <div class="cast">
+        <h2>My skills, straight from my glasses</h2>
+        <p class="lead">I’m at my best where state, audit history and failure handling have to be right. Pick a skill to see where I’ve used it.</p>
+        <div class="rows">
+          <div class="on">
+            <h3><button type="button" aria-expanded="true">Languages</button></h3>
+            <ul><li>C#</li><li>Java</li><li>Python</li><li>Go</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li></ul>
+            <p>C# for background checks at Datamaxx, Java for banking at FIS, and Go and Python in my own projects.</p>
+          </div>
+          <div>
+            <h3><button type="button" aria-expanded="false">Backend</button></h3>
+            <ul><li>ASP.NET Core</li><li>Entity Framework</li><li>Spring Boot</li><li>FastAPI</li><li>Microservices</li></ul>
+            <p>Java banking services I tuned at FIS responded 20% faster. At Datamaxx, I designed a workflow that spans several services.</p>
+          </div>
+          <div>
+            <h3><button type="button" aria-expanded="false">AI</button></h3>
+            <ul><li>LLM agents</li><li>Claude API</li><li>Structured outputs</li><li>LightGBM</li><li>scikit-learn</li></ul>
+            <p>I designed StockBrain’s committee of eight AI roles. Code, not the model, enforces the limits.</p>
+          </div>
+          <div>
+            <h3><button type="button" aria-expanded="false">Data</button></h3>
+            <ul><li>PostgreSQL</li><li>SQL Server</li><li>Oracle</li><li>Data pipelines</li><li>Power BI</li></ul>
+            <p>PostgreSQL migration work I led at FIS improved database performance by 30%.</p>
+          </div>
+          <div>
+            <h3><button type="button" aria-expanded="false">Frontend</button></h3>
+            <ul><li>React</li><li>Next.js</li><li>Tailwind CSS</li></ul>
+            <p>I built StockBrain’s whole interface with Next.js and TypeScript.</p>
+          </div>
+          <div>
+            <h3><button type="button" aria-expanded="false">Cloud</button></h3>
+            <ul><li>AWS</li><li>Azure</li><li>Docker</li><li>Kubernetes</li><li>Jenkins</li><li>GitHub Actions</li></ul>
+            <p>Jenkins and Docker automation cut deployment time by 40% at FIS.</p>
+          </div>
+          <div>
+            <h3><button type="button" aria-expanded="false">Education</button></h3>
+            <ul><li>Florida State University</li><li>Osmania University</li></ul>
+            <p>Master’s in Computer Science from FSU with a 3.89 GPA, and a bachelor’s from Osmania.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -230,6 +275,7 @@
   </dialog>
   <script src="hero.js"></script>
   <script src="script.js"></script>
+  <script src="glasses.js"></script>
   <script type="module" src="story.js"></script>
   <script type="module" src="room.js"></script>
 </body>
